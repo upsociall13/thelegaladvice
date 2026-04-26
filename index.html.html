@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Legal Advice | Premier Law Firm — Noida · Greater Noida · Gaur City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #B8960C;
+    --gold-light: #D4AF37;
+    --gold-pale: #F5EDD0;
+    --navy: #0C1B33;
+    --navy-mid: #152848;
+    --navy-light: #1E3A5F;
+    --charcoal: #2C2C2C;
+    --stone: #F7F5F0;
+    --white: #FFFFFF;
+    --text-muted: #7A7A7A;
+    --border: rgba(184,150,12,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--stone);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--navy);
+    color: rgba(255,255,255,0.65);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 9px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(184,150,12,0.3);
+  }
+  .topbar a { color: var(--gold-light); text-decoration: none; transition: color 0.2s; }
+  .topbar a:hover { color: white; }
+  .topbar-links { display: flex; gap: 28px; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(12,27,51,0.97);
+    backdrop-filter: blur(20px);
+    padding: 0 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    height: 76px;
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 20px; height: 20px; fill: var(--gold-light); }
+  .logo span { color: var(--gold-light); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 0;
+    list-style: none;
+  }
+  .nav-links li { position: relative; }
+  .nav-links a {
+    display: block;
+    padding: 0 20px;
+    line-height: 76px;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links li:hover .dropdown { display: block; }
+  .dropdown {
+    display: none;
+    position: absolute; top: 100%; left: 0;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gold);
+    min-width: 220px;
+    padding: 8px 0;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .dropdown a {
+    line-height: 1; padding: 13px 22px;
+    font-size: 0.78rem; text-transform: none; letter-spacing: 0.03em;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .dropdown a:last-child { border-bottom: none; }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 10px 24px !important;
+    line-height: 1 !important;
+    height: auto;
+    font-weight: 500;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    margin-left: 16px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    background: var(--navy);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(30,58,95,0.6) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(184,150,12,0.06) 0%, transparent 60%),
+      linear-gradient(135deg, #0A1628 0%, #0C1B33 40%, #152848 100%);
+  }
+  .hero-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: 
+      repeating-linear-gradient(90deg, rgba(184,150,12,0.04) 0px, rgba(184,150,12,0.04) 1px, transparent 1px, transparent 80px),
+      repeating-linear-gradient(0deg, rgba(184,150,12,0.04) 0px, rgba(184,150,12,0.04) 1px, transparent 1px, transparent 80px);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 760px;
+    padding: 0 60px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold-light);
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    font-weight: 300;
+    color: white;
+    line-height: 1.08;
+    margin-bottom: 30px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 50px;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(184,150,12,0.35);
+  }
+  .btn-outline {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+  }
+
+  .hero-right {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 42%;
+    overflow: hidden;
+  }
+  .hero-right img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.25;
+    filter: grayscale(30%);
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--navy) 0%, transparent 40%);
+  }
+
+  .hero-stats {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: flex;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(184,150,12,0.15);
+    z-index: 5;
+  }
+  .stat {
+    flex: 1;
+    padding: 28px 40px;
+    border-right: 1px solid rgba(184,150,12,0.12);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── ABOUT INTRO ── */
+  .about-intro {
+    padding: 110px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .section-tag {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-tag::before {
+    content: ''; display: block; width: 28px; height: 1px; background: var(--gold);
+  }
+  .about-intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.18;
+    margin-bottom: 28px;
+  }
+  .about-intro h2 em { font-style: italic; color: var(--gold); }
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: #555;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-visual-inner {
+    background: var(--navy);
+    padding: 60px 50px;
+    position: relative;
+  }
+  .about-visual-inner::before {
+    content: '';
+    position: absolute; top: -12px; left: 12px; right: -12px; bottom: 12px;
+    border: 1px solid var(--gold);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .pillar {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+  .pillar:last-child { border-bottom: none; }
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+    font-weight: 300;
+    min-width: 40px;
+  }
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: white;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .pillar-text { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* ── PRACTICE AREAS ── */
+  .practice-areas {
+    background: var(--navy);
+    padding: 110px 60px;
+  }
+  .practice-header {
+    max-width: 1300px; margin: 0 auto 64px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .practice-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: white;
+    line-height: 1.2;
+  }
+  .practice-header h2 em { font-style: italic; color: var(--gold-light); }
+  .practice-grid {
+    max-width: 1300px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .practice-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(184,150,12,0.1);
+    padding: 50px 40px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.35s;
+    overflow: hidden;
+    text-decoration: none;
+  }
+  .practice-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s;
+  }
+  .practice-card:hover::before { transform: scaleX(1); }
+  .practice-card:hover {
+    background: rgba(184,150,12,0.07);
+    transform: translateY(-4px);
+  }
+  .pc-icon {
+    width: 52px; height: 52px;
+    border: 1px solid rgba(184,150,12,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px;
+  }
+  .pc-icon svg { width: 24px; height: 24px; stroke: var(--gold-light); fill: none; stroke-width: 1.5; }
+  .pc-num {
+    position: absolute; top: 36px; right: 36px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: rgba(184,150,12,0.06);
+    font-weight: 300;
+    line-height: 1;
+  }
+  .practice-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .practice-card p {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+  .pc-services {
+    list-style: none;
+    border-top: 1px solid rgba(184,150,12,0.12);
+    padding-top: 22px;
+  }
+  .pc-services li {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    padding: 6px 0;
+    display: flex; align-items: center; gap: 10px;
+    letter-spacing: 0.04em;
+  }
+  .pc-services li::before {
+    content: '';
+    display: inline-block;
+    width: 16px; height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── WHY CHOOSE ── */
+  .why-section {
+    padding: 110px 60px;
+    background: var(--stone);
+  }
+  .why-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .why-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 400; color: var(--navy);
+    line-height: 1.18; margin-bottom: 24px;
+  }
+  .why-content h2 em { font-style: italic; color: var(--gold); }
+  .why-content p { font-size: 0.93rem; color: #666; line-height: 1.8; margin-bottom: 40px; font-weight: 300; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
+  .why-card {
+    background: white;
+    padding: 30px 28px;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.25s;
+  }
+  .why-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.08); transform: translateY(-3px); }
+  .why-icon {
+    width: 42px; height: 42px; background: var(--gold-pale);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .why-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+  .why-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 600;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .why-card p { font-size: 0.8rem; color: #888; line-height: 1.6; margin: 0; }
+
+  /* ── TEAM ── */
+  .team-section {
+    background: var(--navy);
+    padding: 110px 60px;
+  }
+  .team-header {
+    max-width: 1300px; margin: 0 auto 64px; text-align: center;
+  }
+  .team-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3rem);
+    font-weight: 300; color: white; line-height: 1.2;
+  }
+  .team-header h2 em { font-style: italic; color: var(--gold-light); }
+  .team-header p {
+    font-size: 0.9rem; color: rgba(255,255,255,0.45);
+    max-width: 500px; margin: 16px auto 0;
+    line-height: 1.75;
+  }
+  .team-grid {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .team-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,150,12,0.12);
+    padding: 40px 36px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .team-card:hover {
+    background: rgba(184,150,12,0.06);
+    border-color: rgba(184,150,12,0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  }
+  .team-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--gold-light); font-weight: 300;
+  }
+  .team-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 500;
+    color: white; margin-bottom: 6px;
+  }
+  .team-role {
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px;
+  }
+  .team-card p { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+  .team-specialties {
+    margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .specialty-tag {
+    background: rgba(184,150,12,0.1);
+    border: 1px solid rgba(184,150,12,0.2);
+    color: var(--gold-light);
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    border-radius: 20px;
+  }
+
+  /* ── PROCESS ── */
+  .process-section {
+    padding: 110px 60px;
+    background: white;
+  }
+  .process-inner { max-width: 1300px; margin: 0 auto; }
+  .process-header { margin-bottom: 72px; }
+  .process-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3rem);
+    font-weight: 400; color: var(--navy);
+  }
+  .process-header h2 em { font-style: italic; color: var(--gold); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 30px; left: 60px; right: 60px;
+    height: 1px; background: var(--gold); opacity: 0.25;
+  }
+  .step { padding: 0 16px; }
+  .step-num {
+    width: 60px; height: 60px;
+    border: 1px solid var(--gold);
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--gold); font-weight: 400;
+    margin-bottom: 28px; position: relative; z-index: 1;
+  }
+  .step h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .step p { font-size: 0.82rem; color: #888; line-height: 1.7; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: var(--stone);
+    padding: 110px 60px;
+  }
+  .test-inner { max-width: 1300px; margin: 0 auto; }
+  .test-header { margin-bottom: 56px; }
+  .test-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3rem);
+    font-weight: 300; color: var(--navy);
+  }
+  .test-header h2 em { font-style: italic; color: var(--gold); }
+  .test-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .test-card {
+    background: white;
+    padding: 44px 36px;
+    border: 1px solid rgba(0,0,0,0.06);
+    position: relative;
+    transition: all 0.3s;
+  }
+  .test-card::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; line-height: 0.5;
+    color: var(--gold-pale); position: absolute;
+    top: 28px; left: 28px;
+  }
+  .test-card:hover {
+    box-shadow: 0 16px 60px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+  }
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 16px; }
+  .test-card blockquote {
+    font-size: 0.88rem; color: #555; line-height: 1.8;
+    font-style: italic; margin-bottom: 28px;
+    border: none; padding: 0; position: relative; z-index: 1;
+  }
+  .reviewer { display: flex; align-items: center; gap: 14px; }
+  .reviewer-av {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--gold-pale);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--gold); font-weight: 500;
+  }
+  .reviewer-name {
+    font-size: 0.85rem; font-weight: 500; color: var(--navy);
+  }
+  .reviewer-case { font-size: 0.75rem; color: #999; margin-top: 2px; }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--gold);
+    padding: 0 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 110px; gap: 40px;
+    flex-wrap: wrap;
+  }
+  .cta-band-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    color: var(--navy);
+    font-weight: 500;
+    line-height: 1.3;
+    padding: 28px 0;
+  }
+  .cta-band-text em { font-style: italic; }
+  .btn-dark {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .btn-dark:hover { background: #071220; transform: translateY(-2px); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--navy);
+    padding: 110px 60px;
+  }
+  .contact-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  }
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 300; color: white;
+    line-height: 1.2; margin-bottom: 20px;
+  }
+  .contact-info h2 em { font-style: italic; color: var(--gold-light); }
+  .contact-info > p {
+    font-size: 0.88rem; color: rgba(255,255,255,0.45);
+    line-height: 1.8; margin-bottom: 48px;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 0; }
+  .contact-item {
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(184,150,12,0.1);
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+  .contact-item:first-child { border-top: 1px solid rgba(184,150,12,0.1); }
+  .ci-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(184,150,12,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .ci-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .ci-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .ci-value { font-size: 0.9rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+  .ci-value a { color: rgba(255,255,255,0.75); text-decoration: none; }
+  .ci-value a:hover { color: var(--gold-light); }
+
+  .contact-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,150,12,0.12);
+    padding: 50px 44px;
+  }
+  .contact-form h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; color: white; font-weight: 400;
+    margin-bottom: 32px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .form-group label {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    padding: 13px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select option { background: var(--navy-mid); color: white; }
+  .form-group textarea { height: 120px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060F1E;
+    border-top: 1px solid rgba(184,150,12,0.15);
+  }
+  .footer-top {
+    max-width: 1300px; margin: 0 auto;
+    padding: 72px 60px 56px;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+  }
+  .footer-brand { }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: white; font-weight: 500;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .footer-logo span { color: var(--gold-light); }
+  .footer-brand p {
+    font-size: 0.83rem; color: rgba(255,255,255,0.35);
+    line-height: 1.75; margin-bottom: 28px;
+    max-width: 280px;
+  }
+  .bar-membership {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(184,150,12,0.2);
+    padding: 10px 16px;
+    font-size: 0.72rem; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.4);
+  }
+  .bar-membership::before {
+    content: '⚖';
+    color: var(--gold);
+  }
+  .footer-col h5 {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(184,150,12,0.15);
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    font-size: 0.82rem; color: rgba(255,255,255,0.35);
+    text-decoration: none; transition: color 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-col a::before { content: '→'; font-size: 0.7rem; color: var(--gold); opacity: 0.5; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 22px 60px;
+    max-width: 1300px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.2); }
+  .footer-disclaimer {
+    max-width: 1300px; margin: 0 auto;
+    padding: 0 60px 28px;
+    font-size: 0.7rem; color: rgba(255,255,255,0.15);
+    line-height: 1.6;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    padding-top: 20px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* Gold divider line */
+  .gold-divider {
+    max-width: 1300px; margin: 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.3;
+  }
+
+  /* Emergency Banner */
+  .emergency-banner {
+    background: linear-gradient(90deg, #7B0000, #B00000);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+  .emergency-banner a { color: #FFD;  }
+
+  /* Scroll to top */
+  .scroll-top {
+    position: fixed; bottom: 32px; right: 32px;
+    width: 48px; height: 48px;
+    background: var(--gold);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 200;
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: all; }
+  .scroll-top svg { width: 20px; height: 20px; stroke: var(--navy); fill: none; stroke-width: 2; }
+</style>
+</head>
+<body>
+
+<!-- Emergency Banner -->
+<div class="emergency-banner">
+  24/7 Legal Helpline: <a href="tel:+917838944541"><strong>+91-78389-44541</strong></a> &nbsp;|&nbsp; Free First Consultation Available
+</div>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="topbar-links">
+    <a href="mailto:info@thelegaladvice.com">info@thelegaladvice.com</a>
+    <span>|</span>
+    <a href="tel:+917838944541">+91-78389-44541</a>
+  </div>
+  <div class="topbar-links">
+    <a href="#">Bar Council of U.P. Registered</a>
+    <span>|</span>
+    <a href="#">Mon–Sat 9:00 AM – 7:00 PM</a>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    The <span>Legal</span> Advice
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li>
+      <a href="#practice">Practice Areas ▾</a>
+      <div class="dropdown">
+        <a href="#">Civil Cases</a>
+        <a href="#">Family Cases</a>
+        <a href="#">Criminal Cases</a>
+        <a href="#">Divorce (Hindu Marriage Act)</a>
+        <a href="#">Mutual Consent Divorce</a>
+        <a href="#">Contested Divorce</a>
+      </div>
+    </li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#process">Our Process</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=900&auto=format&fit=crop&q=80" alt="Law library">
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Noida · Greater Noida · Gaur City · Ghaziabad</div>
+    <h1>Your Rights.<br>Our <em>Relentless</em><br>Pursuit.</h1>
+    <p class="hero-sub">At The Legal Advice, we combine deep legal expertise with genuine compassion to fight for the outcomes you deserve — in family law, civil disputes, and criminal defence.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Schedule Free Consultation</a>
+      <a href="#practice" class="btn-outline">Explore Practice Areas</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Years of<br>Legal Practice</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2,400+</div>
+      <div class="stat-label">Cases<br>Handled</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Client<br>Satisfaction</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Office<br>Locations</div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="about-intro">
+    <div class="about-text fade-up">
+      <div class="section-tag">About Our Firm</div>
+      <h2>More Than Lawyers —<br><em>Your Trusted</em> Advocates</h2>
+      <p>Founded on the principles of professional integrity and unwavering client commitment, The Legal Advice has grown into one of the most respected law practices across Noida, Greater Noida, Gaur City, and Ghaziabad.</p>
+      <p>We believe that every individual, regardless of the complexity of their legal situation, deserves access to expert counsel delivered with honesty and dignity. Our firm treats every client like family — because we know that behind every case is a life, a family, and a future that matters.</p>
+      <div class="signature">The Legal Advice Law Firm</div>
+    </div>
+    <div class="about-visual fade-up">
+      <div class="about-visual-inner">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <div>
+            <div class="pillar-title">Professional Excellence</div>
+            <div class="pillar-text">Rigorous legal standards applied to every case, no matter its scale or complexity.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <div>
+            <div class="pillar-title">Deep Local Knowledge</div>
+            <div class="pillar-text">Intimate familiarity with courts and procedures across NCR's legal landscape.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <div>
+            <div class="pillar-title">Transparent Communication</div>
+            <div class="pillar-text">No legal jargon — plain, honest counsel so you always know where you stand.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">04</div>
+          <div>
+            <div class="pillar-title">Results-Driven Approach</div>
+            <div class="pillar-text">Our unwavering goal is to achieve the outcome you deserve and need.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- Practice Areas -->
+<section id="practice" class="practice-areas">
+  <div class="practice-header fade-up">
+    <div>
+      <div class="section-tag" style="color:rgba(212,175,55,0.8);">Practice Areas</div>
+      <h2>Comprehensive Legal<br><em>Expertise</em> Across Every Domain</h2>
+    </div>
+    <a href="#contact" class="btn-primary">Discuss Your Case</a>
+  </div>
+  <div class="practice-grid">
+
+    <a href="#" class="practice-card fade-up">
+      <div class="pc-num">01</div>
+      <div class="pc-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21V12h6v9"/></svg>
+      </div>
+      <h3>Civil Cases</h3>
+      <p>Protecting your civil rights and property interests with strategic litigation and skilled negotiation.</p>
+      <ul class="pc-services">
+        <li>Property Disputes</li>
+        <li>Contract Disputes</li>
+        <li>Consumer Cases</li>
+        <li>Injunctions & Stay Orders</li>
+        <li>Execution Proceedings</li>
+      </ul>
+    </a>
+
+    <a href="#" class="practice-card fade-up">
+      <div class="pc-num">02</div>
+      <div class="pc-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8zM18 8l2 2 4-4"/></svg>
+      </div>
+      <h3>Family Cases</h3>
+      <p>Compassionate, discreet representation through life's most sensitive legal matters.</p>
+      <ul class="pc-services">
+        <li>Divorce & Separation</li>
+        <li>Child Custody & Guardianship</li>
+        <li>Maintenance & Alimony</li>
+        <li>Domestic Violence (PWDVA)</li>
+        <li>Matrimonial Property</li>
+      </ul>
+    </a>
+
+    <a href="#" class="practice-card fade-up">
+      <div class="pc-num">03</div>
+      <div class="pc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Criminal Defence</h3>
+      <p>Aggressive, fearless defence when your freedom and future are on the line.</p>
+      <ul class="pc-services">
+        <li>Bail Applications</li>
+        <li>Sessions & High Court Matters</li>
+        <li>White-Collar Crime</li>
+        <li>Anticipatory Bail</li>
+        <li>Acquittal & Appeals</li>
+      </ul>
+    </a>
+
+    <a href="#" class="practice-card fade-up">
+      <div class="pc-num">04</div>
+      <div class="pc-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+      </div>
+      <h3>Divorce (HMA 1955)</h3>
+      <p>Expert handling under the Hindu Marriage Act for all types of divorce proceedings.</p>
+      <ul class="pc-services">
+        <li>Section 13B — Mutual Consent</li>
+        <li>Section 13 — Contested Divorce</li>
+        <li>NRI Divorce Matters</li>
+        <li>Restitution of Conjugal Rights</li>
+        <li>Judicial Separation</li>
+      </ul>
+    </a>
+
+    <a href="#" class="practice-card fade-up">
+      <div class="pc-num">05</div>
+      <div class="pc-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Mediation & ADR</h3>
+      <p>Resolving disputes faster, cheaper, and with less adversarial stress through mediation.</p>
+      <ul class="pc-services">
+        <li>Court-Referred Mediation</li>
+        <li>Lok Adalat Representation</li>
+        <li>Family Settlement Deeds</li>
+        <li>Negotiated Settlements</li>
+      </ul>
+    </a>
+
+    <a href="#" class="practice-card fade-up">
+      <div class="pc-num">06</div>
+      <div class="pc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h3>High Court Appeals</h3>
+      <p>Pursuing justice beyond the trial court — at the Allahabad High Court and Supreme Court.</p>
+      <ul class="pc-services">
+        <li>Civil Appeals & Revisions</li>
+        <li>Criminal Appeals</li>
+        <li>Writ Petitions</li>
+        <li>Contempt Proceedings</li>
+      </ul>
+    </a>
+
+  </div>
+</section>
+
+<!-- Why Choose -->
+<section class="why-section" id="why">
+  <div class="why-inner">
+    <div class="why-content fade-up">
+      <div class="section-tag">Why Choose Us</div>
+      <h2>The Standard of<br><em>Excellence</em> You Deserve</h2>
+      <p>Choosing the right legal advocate can make all the difference. We've built our reputation on outcomes, integrity, and the kind of personal attention that large impersonal firms simply cannot provide.</p>
+      <a href="#contact" class="btn-primary">Start With A Free Call</a>
+    </div>
+    <div class="why-grid fade-up">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h4>Proven Track Record</h4>
+        <p>2,400+ cases handled with a history of favourable verdicts and negotiated settlements.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h4>Dedicated Case Teams</h4>
+        <p>Your case is handled by a dedicated team — not passed between associates.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Strict Confidentiality</h4>
+        <p>Every detail of your matter is protected under absolute attorney-client privilege.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h4>Timely Action</h4>
+        <p>We move swiftly when urgency demands — bail, injunctions, emergency hearings.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <h4>Transparent Fees</h4>
+        <p>No surprise billing. Clear fee structures discussed openly before you commit.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h4>4 Convenient Offices</h4>
+        <p>Serving Noida, Greater Noida, Gaur City, and Ghaziabad with local expertise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section id="team" class="team-section">
+  <div class="team-header fade-up">
+    <div class="section-tag" style="color:rgba(212,175,55,0.8); justify-content:center;">Our Legal Team</div>
+    <h2>Experienced Advocates.<br><em>Trusted</em> Counsel.</h2>
+    <p>Each member of our team brings specialised expertise and a personal commitment to your case's outcome.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-avatar">A</div>
+      <h3>Adv. Anil Sharma</h3>
+      <div class="team-role">Senior Partner — Family & Divorce Law</div>
+      <p>Over 18 years of courtroom experience with particular focus on matrimonial disputes under the Hindu Marriage Act and Protection of Women from Domestic Violence Act.</p>
+      <div class="team-specialties">
+        <span class="specialty-tag">Divorce</span>
+        <span class="specialty-tag">Custody</span>
+        <span class="specialty-tag">HMA 1955</span>
+      </div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">P</div>
+      <h3>Adv. Priya Mehta</h3>
+      <div class="team-role">Partner — Civil & Property Law</div>
+      <p>A formidable civil litigator with a record of protecting client assets in complex property disputes, contract enforcement, and execution proceedings.</p>
+      <div class="team-specialties">
+        <span class="specialty-tag">Property</span>
+        <span class="specialty-tag">Contracts</span>
+        <span class="specialty-tag">Civil Suits</span>
+      </div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">R</div>
+      <h3>Adv. Rajiv Verma</h3>
+      <div class="team-role">Associate — Criminal Defence</div>
+      <p>Specialising in criminal defence from bail applications to trial advocacy, Rajiv brings relentless dedication to protecting clients' liberty and reputation.</p>
+      <div class="team-specialties">
+        <span class="specialty-tag">Criminal</span>
+        <span class="specialty-tag">Bail</span>
+        <span class="specialty-tag">High Court</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process" class="process-section">
+  <div class="process-inner">
+    <div class="process-header fade-up">
+      <div class="section-tag">How We Work</div>
+      <h2>Our Proven <em>Four-Step</em> Process</h2>
+    </div>
+    <div class="process-steps">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <h4>Free Consultation</h4>
+        <p>A confidential first meeting — in person or by phone — where we listen to your situation with complete attention and no commitment required.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">2</div>
+        <h4>Case Evaluation</h4>
+        <p>We conduct a thorough legal analysis, assess your position, and present an honest, frank assessment of your prospects and options.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">3</div>
+        <h4>Strategy & Retainer</h4>
+        <p>We agree on a clear legal strategy, a transparent fee structure, and formalise our engagement with a letter of engagement.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">4</div>
+        <h4>Vigorous Representation</h4>
+        <p>From filing to final verdict, we represent you with professionalism and tenacity, keeping you informed at every stage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="testimonials">
+  <div class="test-inner">
+    <div class="test-header fade-up">
+      <div class="section-tag">Client Stories</div>
+      <h2>What Our Clients<br><em>Say About Us</em></h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <blockquote>The team at The Legal Advice handled my mutual consent divorce with extraordinary sensitivity. They were transparent about every step, and the entire process concluded smoothly and without added stress. Truly professional.</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-av">S</div>
+          <div>
+            <div class="reviewer-name">Sunita K.</div>
+            <div class="reviewer-case">Mutual Consent Divorce — Gaur City</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <blockquote>I was facing a serious property dispute that had dragged on for years. Adv. Priya Mehta resolved it within months. Her command of civil law and strategic thinking was remarkable. I cannot recommend them highly enough.</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-av">M</div>
+          <div>
+            <div class="reviewer-name">Mohit R.</div>
+            <div class="reviewer-case">Property Dispute — Noida Sector 122</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card fade-up">
+        <div class="stars">★★★★★</div>
+        <blockquote>When I needed bail in an emergency situation, Adv. Rajiv moved faster than I thought possible. He secured my bail hearing the same day and I was out within 24 hours. Lifesaving legal expertise when it mattered most.</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-av">A</div>
+          <div>
+            <div class="reviewer-name">Arjun T.</div>
+            <div class="reviewer-case">Criminal Defence — Ghaziabad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Band -->
+<div class="cta-band">
+  <div class="cta-band-text">
+    Ready to take the first step?<br>
+    <em>Your consultation is free and confidential.</em>
+  </div>
+  <a href="#contact" class="btn-dark">Schedule Now →</a>
+</div>
+
+<!-- Contact -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div class="contact-info fade-up">
+      <div class="section-tag" style="color:rgba(212,175,55,0.8);">Contact Us</div>
+      <h2>Speak With an<br><em>Advocate Today</em></h2>
+      <p>We are available six days a week. Reach out by phone, email, or visit one of our offices. Emergency consultations are available outside office hours.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+          </div>
+          <div>
+            <div class="ci-label">Phone (24/7 Helpline)</div>
+            <div class="ci-value">
+              <a href="tel:+917838944541">+91-78389-44541</a><br>
+              <a href="tel:+919654317823">+91-96543-17823</a><br>
+              <a href="tel:+918800576518">+91-88005-76518</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value"><a href="mailto:info@thelegaladvice.com">info@thelegaladvice.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="ci-label">Offices</div>
+            <div class="ci-value">
+              <strong style="color:var(--gold-light)">Greater Noida:</strong> Park Avenue, Gaur City-1, Greater Noida West – 201318<br><br>
+              <strong style="color:var(--gold-light)">Noida:</strong> A-227, 2nd Floor, Sector 122, Noida, UP – 201316
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="ci-label">Office Hours</div>
+            <div class="ci-value">Monday – Saturday: 9:00 AM – 7:00 PM<br>Emergency: 24/7 by phone</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-up">
+      <h3>Request a Free Consultation</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Rahul">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Area of Legal Need</label>
+        <select>
+          <option value="" disabled selected>Select a practice area</option>
+          <option>Divorce — Mutual Consent</option>
+          <option>Divorce — Contested</option>
+          <option>Family / Matrimonial</option>
+          <option>Child Custody</option>
+          <option>Civil / Property Dispute</option>
+          <option>Criminal Defence / Bail</option>
+          <option>High Court Appeal</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Brief Description</label>
+        <textarea placeholder="Describe your legal situation briefly..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; text-align:center; clip-path:none;">Send Consultation Request →</button>
+      <p style="font-size:0.72rem; color:rgba(255,255,255,0.25); margin-top:16px; line-height:1.6;">All information is strictly confidential and protected by attorney-client privilege. Submitting this form does not create an attorney-client relationship.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">The <span>Legal</span> Advice</div>
+      <p>A trusted law firm serving clients across Noida, Greater Noida, Gaur City, and Ghaziabad with professional, compassionate, and results-driven legal representation.</p>
+      <div class="bar-membership">Bar Council of Uttar Pradesh — Registered Advocates</div>
+    </div>
+    <div class="footer-col">
+      <h5>Practice Areas</h5>
+      <ul>
+        <li><a href="#">Civil Cases</a></li>
+        <li><a href="#">Family Cases</a></li>
+        <li><a href="#">Criminal Cases</a></li>
+        <li><a href="#">Mutual Consent Divorce</a></li>
+        <li><a href="#">Contested Divorce</a></li>
+        <li><a href="#">High Court Appeals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Locations</h5>
+      <ul>
+        <li><a href="#">Gaur City</a></li>
+        <li><a href="#">Greater Noida</a></li>
+        <li><a href="#">Noida</a></li>
+        <li><a href="#">Ghaziabad</a></li>
+        <li><a href="#">Sector 122, Noida</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#">About the Firm</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Client Testimonials</a></li>
+        <li><a href="#">Legal Blog</a></li>
+        <li><a href="#">Free Consultation</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.05);">
+    <div class="footer-bottom">
+      <p>© 2024 TheLegalAdvice.com — All Rights Reserved.</p>
+      <p>Designed for Excellence | Noida · Greater Noida · Gaur City · Ghaziabad</p>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Disclaimer:</strong> The information on this website is for general informational purposes only and does not constitute legal advice. Viewing this website or contacting us does not create an attorney-client relationship. Each legal matter is unique; please consult with a qualified advocate for advice specific to your situation. The Legal Advice is a registered law practice under the Bar Council of Uttar Pradesh.
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  // Intersection observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Scroll to top button
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('visible', window.scrollY > 500);
+  });
+
+  // Smooth nav link behavior
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Form submit handler
+  document.querySelector('.btn-primary[style]').addEventListener('click', function() {
+    this.textContent = '✓ Request Sent — We\'ll Contact You Soon';
+    this.style.background = '#2a6b2a';
+    this.style.color = 'white';
+  });
+</script>
+</body>
+</html>
